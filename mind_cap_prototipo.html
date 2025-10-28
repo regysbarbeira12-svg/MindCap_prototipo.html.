@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MindCap — Protótipo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:linear-gradient(180deg,#071126 0%, #0f1724 100%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .wrap{width:960px;max-width:95%;display:grid;grid-template-columns:420px 1fr;gap:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;box-shadow:0 6px 22px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .hero{display:flex;gap:20px}
+    .mockup{width:220px;height:220px;border-radius:12px;background:linear-gradient(135deg,#0b1220,#17233a);display:flex;align-items:center;justify-content:center;position:relative}
+    .visor{width:160px;height:100px;background:linear-gradient(180deg,#081426,#0d2032);border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+    .title{font-size:20px;margin:0 0 6px 0}
+    .subtitle{color:var(--muted);font-size:13px;margin:0 0 12px}
+    .price{font-weight:700;font-size:26px;color:var(--accent)}
+    .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{background:var(--glass);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+    .controls{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .qty{display:flex;align-items:center;background:rgba(255,255,255,0.02);padding:6px;border-radius:8px}
+    .btn{background:linear-gradient(180deg,var(--accent),#5b21b6);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .info{font-size:13px;color:var(--muted);margin-top:10px}
+
+    /* cart column */
+    .cart{display:flex;flex-direction:column;gap:12px}
+    .cart .card{padding:18px}
+    .row{display:flex;justify-content:space-between;align-items:center}
+    .summary{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:14px;border-radius:10px}
+    label{display:block;font-size:13px;color:var(--muted);margin:8px 0}
+    input[type="text"], input[type="number"], select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .radio-row{display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:10px;font-size:13px;color:var(--muted)}
+    .admin{background:linear-gradient(180deg, rgba(124,58,237,0.06), rgba(124,58,237,0.03));padding:12px;border-radius:8px;font-size:13px}
+    pre{white-space:pre-wrap;word-break:break-word}
+    /* responsive */
+    @media(max-width:880px){.wrap{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="hero">
+        <div class="mockup">
+          <div style="position:absolute;top:14px;left:16px;color:var(--muted);font-size:12px">MindCap</div>
+          <div class="visor" id="visor">Foco: —</div>
+          <svg style="position:absolute;bottom:12px;right:12px;opacity:0.08" width="80" height="80" viewBox="0 0 24 24"><path fill="white" d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path></svg>
+        </div>
+        <div style="flex:1">
+          <h1 class="title">MindCap — o boné que lê pensamentos</h1>
+          <p class="subtitle">Sensores EEG embutidos • Conectividade Bluetooth • App MindCap Connect</p>
+          <div class="price">R$ <span id="price">499.00</span></div>
+          <div class="specs">
+            <div class="chip">Autonomia: 12h</div>
+            <div class="chip">Lavável (módulos removíveis)</div>
+            <div class="chip">Compatível iOS/Android</div>
+          </div>
+          <div class="controls">
+            <div class="qty">
+              <button class="btn ghost" id="dec">-</button>
+              <input id="quantity" type="number" value="1" min="1" style="width:56px;text-align:center;background:transparent;border:none;color:inherit;font-weight:600;font-size:15px;margin:0 6px">
+              <button class="btn ghost" id="inc">+</button>
+            </div>
+            <button class="btn" id="addCart">Adicionar ao carrinho</button>
+          </div>
+          <p class="info">Observação: este é um protótipo acadêmico. Sensores baseados em tecnologia EEG dry-sensor. Produtos reais dependem de certificações e testes.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Descrição</h3>
+        <p class="small">O MindCap interpreta níveis de foco e emoções e permite comandos simples via padrão cerebral. Ideal para estudantes e profissionais que buscam controlar dispositivos sem tocar ou falar.</p>
+      </div>
+    </section>
+
+    <aside class="cart">
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Carrinho</h3>
+        <div id="cartItems"><p class="small">Carrinho vazio — adicione o produto.</p></div>
+
+        <div style="margin-top:12px">
+          <label for="cep">Calcular frete (simulação)</label>
+          <input id="cep" type="text" placeholder="Digite CEP (ex: 88010-000)">
+          <div style="margin-top:8px">
+            <label class="small">Opções de frete</label>
+            <div class="radio-row">
+              <label><input type="radio" name="frete" value="25" checked> Frete padrão R$25 (5–7 dias)</label>
+            </div>
+            <div class="radio-row"><label><input type="radio" name="frete" value="39"> Expresso R$39 (2–3 dias)</label></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="summary">
+          <div class="row"><div class="small">Subtotal</div><div id="subtotal">R$0.00</div></div>
+          <div class="row"><div class="small">Frete</div><div id="frete">R$0.00</div></div>
+          <div class="row"><div class="small">Impostos (12%)</div><div id="imposto">R$0.00</div></div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:10px 0">
+          <div class="row"><strong>Total</strong><strong id="total">R$0.00</strong></div>
+          <div style="margin-top:10px"><button class="btn" id="checkout">Checkout (simulado)</button></div>
+        </div>
+
+        <footer>
+          <div class="small">Taxas simuladas: gateway 3.5% + R$0,60 por venda. Comissão plataforma 5%. Valores exibidos são para demonstração.</div>
+        </footer>
+      </div>
+
+      <div class="card admin">
+        <h4 style="margin:0 0 8px 0">Estimativa para o vendedor (simulada)</h4>
+        <div class="small">COGS por unidade: R$140,00</div>
+        <div style="margin-top:8px">
+          <div class="small">Gateway (3.5% + R$0,60): <span id="sellerGateway">-</span></div>
+          <div class="small">Comissão plataforma (5%): <span id="sellerPlat">-</span></div>
+          <div class="small">Impostos (12%): <span id="sellerTax">-</span></div>
+          <div class="small">Frete pago: <span id="sellerFrete">-</span></div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.06);margin:8px 0">
+          <div class="small">Lucro estimado por unidade: <strong id="sellerProfit">-</strong></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Dados do produto (simulados)
+    const PRODUCT = {sku: 'MIND-001', name: 'MindCap', price: 499.00, cogs: 140.00};
+    let cart = [];
+
+    const format = v => 'R$ ' + v.toFixed(2);
+
+    // UI refs
+    const priceEl = document.getElementById('price');
+    const qtyEl = document.getElementById('quantity');
+    const inc = document.getElementById('inc');
+    const dec = document.getElementById('dec');
+    const addCart = document.getElementById('addCart');
+    const cartItems = document.getElementById('cartItems');
+    const subtotalEl = document.getElementById('subtotal');
+    const freteEl = document.getElementById('frete');
+    const impostoEl = document.getElementById('imposto');
+    const totalEl = document.getElementById('total');
+    const checkout = document.getElementById('checkout');
+    const sellerGateway = document.getElementById('sellerGateway');
+    const sellerPlat = document.getElementById('sellerPlat');
+    const sellerTax = document.getElementById('sellerTax');
+    const sellerFrete = document.getElementById('sellerFrete');
+    const sellerProfit = document.getElementById('sellerProfit');
+    const visor = document.getElementById('visor');
+
+    priceEl.textContent = PRODUCT.price.toFixed(2);
+
+    inc.addEventListener('click', ()=> qtyEl.value = parseInt(qtyEl.value||1)+1);
+    dec.addEventListener('click', ()=> { if(qtyEl.value>1) qtyEl.value = parseInt(qtyEl.value)-1 });
+
+    addCart.addEventListener('click', ()=>{
+      const q = Math.max(1, parseInt(qtyEl.value||1));
+      cart = [{...PRODUCT, qty:q}];
+      renderCart();
+      simulateEEG();
+    });
+
+    function renderCart(){
+      if(cart.length===0){cartItems.innerHTML = '<p class="small">Carrinho vazio — adicione o produto.</p>'; updateSummary(); return}
+      const it = cart[0];
+      cartItems.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">${it.name}</div>
+            <div class="small">SKU: ${it.sku}</div>
+          </div>
+          <div style="text-align:right">
+            <div>${format(it.price)}</div>
+            <div class="small">Qtd: ${it.qty}</div>
+          </div>
+        </div>`;
+      updateSummary();
+    }
+
+    function getSelectedFrete(){
+      const r = document.querySelector('input[name="frete"]:checked');
+      return r ? parseFloat(r.value) : 0;
+    }
+
+    function updateSummary(){
+      if(cart.length===0){ subtotalEl.textContent = format(0); freteEl.textContent = format(0); impostoEl.textContent = format(0); totalEl.textContent = format(0); clearSeller(); return }
+      const it = cart[0];
+      const subtotal = it.price * it.qty;
+      const frete = getSelectedFrete();
+      const imposto = subtotal * 0.12; // 12%
+      const total = subtotal + frete + imposto;
+
+      subtotalEl.textContent = format(subtotal);
+      freteEl.textContent = format(frete);
+      impostoEl.textContent = format(imposto);
+      totalEl.textContent = format(total);
+
+      // Seller calculations (estimates)
+      const gatewayFee = (subtotal * 0.035) + 0.60; // 3.5% + R$0.60
+      const platFee = subtotal * 0.05; // 5%
+      const tax = imposto; // same 12%
+      const sellerFreteCost = frete * 0.9; // assume seller pays ~90% of shipping cost: simulation
+      const profit = subtotal - (gatewayFee + platFee + tax + sellerFreteCost + (it.qty * it.cogs));
+
+      sellerGateway.textContent = format(gatewayFee);
+      sellerPlat.textContent = format(platFee);
+      sellerTax.textContent = format(tax);
+      sellerFrete.textContent = format(sellerFreteCost);
+      sellerProfit.textContent = format(profit);
+    }
+
+    function clearSeller(){ sellerGateway.textContent='-'; sellerPlat.textContent='-'; sellerTax.textContent='-'; sellerFrete.textContent='-'; sellerProfit.textContent='-'; }
+
+    // Recalculate when frete option changes
+    document.querySelectorAll('input[name="frete"]').forEach(el=>el.addEventListener('change', updateSummary));
+
+    // Checkout (simulado)
+    checkout.addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Adicione um produto antes de finalizar.'); return }
+      const it = cart[0];
+      alert('Checkout simulado. Pedido confirmado: ' + it.qty + 'x ' + it.name + '\nTotal: ' + totalEl.textContent);
+    });
+
+    // Small function to simulate EEG readouts in the mockup visor
+    function simulateEEG(){
+      const states = ['Foco alto','Foco médio','Distraído','Relaxado','Alerta'];
+      let i=0; visor.textContent = 'Lendo...';
+      const t = setInterval(()=>{
+        visor.textContent = states[i%states.length]; i++;
+        if(i>6){ clearInterval(t); setTimeout(()=>{ visor.textContent = states[Math.floor(Math.random()*states.length)] },300) }
+      },450);
+    }
+
+    // Initialize
+    updateSummary();
+  </script>
+
+  <!--
+    INSTRUÇÕES DE USO (para a apresentação):
+    1) Copie este arquivo e salve como mindcap_prototipo.html
+    2) Para hospedar grátis: crie um repositório no GitHub e suba este arquivo como index.html
+       então ative o GitHub Pages (branch main) — seu protótipo ficará online.
+    3) O carrinho/checkout são simulações para apresentação. Ajuste textos e números conforme
+       as premissas do seu trabalho (COGS, impostos, frete) explicando que são estimativas.
+  -->
+</body>
+</html>
